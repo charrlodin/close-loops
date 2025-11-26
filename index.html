@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="CloseLoops - Capture, track, and resolve mental open loops. Reduce background stress and mental clutter.">
+    <title>CloseLoops - Mental Offloading Made Simple</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation Island -->
+    <nav class="nav-island" id="navIsland">
+        <div class="logo">
+            Close<span class="logo-accent">Loops</span><span class="logo-dot">/</span>
+        </div>
+        <div class="nav-actions">
+            <button class="nav-btn" id="reviewBtn" aria-label="Daily Review">
+                <span class="nav-btn-text">Daily Review</span>
+            </button>
+            <button class="nav-btn" id="settingsBtn" aria-label="Settings">
+                <span class="nav-btn-text">Settings</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Hero Section with Brain Dump Input -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="hero-title-line"><span>Clear your mind.</span></span>
+                    <span class="hero-title-line"><span>Close the loop.</span></span>
+                </h1>
+                <p class="hero-subtitle">Capture unfinished thoughts. Reduce mental clutter. Find clarity.</p>
+            </div>
+
+            <!-- Brain Dump Input -->
+            <div class="brain-dump-container">
+                <form id="brainDumpForm" class="brain-dump-form">
+                    <input type="text" id="brainDumpInput" class="brain-dump-input" placeholder="What's on your mind?"
+                        autocomplete="off" aria-label="Brain dump input">
+                    <button type="submit" class="brain-dump-submit" aria-label="Add loop">
+                        <span class="submit-icon">+</span>
+                    </button>
+                </form>
+                <div class="brain-dump-hint">Press Enter to capture your thought</div>
+            </div>
+        </section>
+
+        <!-- Dashboard (Hidden by default) -->
+        <section class="dashboard-section" id="dashboardSection">
+            <div class="dashboard-stat">
+                <span class="stat-label">Created Today</span>
+                <span class="stat-value" id="dashCreated">0</span>
+            </div>
+            <div class="dashboard-stat">
+                <span class="stat-label">Open Now</span>
+                <span class="stat-value" id="dashOpen">0</span>
+            </div>
+            <div class="dashboard-stat">
+                <span class="stat-label">Resolved Today</span>
+                <span class="stat-value" id="dashResolved">0</span>
+            </div>
+            <div class="dashboard-stat">
+                <span class="stat-label">Deferred Today</span>
+                <span class="stat-value" id="dashDeferred">0</span>
+            </div>
+        </section>
+
+        <!-- Loops Display -->
+        <section class="loops-section">
+            <!-- Open Loops -->
+            <div class="loops-column" data-status="open">
+                <div class="loops-header">
+                    <h2 class="loops-title">Open</h2>
+                    <span class="loops-count" id="openCount">0</span>
+                </div>
+                <div class="loops-list" id="openLoopsList">
+                    <!-- Open loops will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Resolved Loops -->
+            <div class="loops-column" data-status="resolved">
+                <div class="loops-header">
+                    <h2 class="loops-title">Resolved</h2>
+                    <span class="loops-count" id="resolvedCount">0</span>
+                </div>
+                <div class="loops-list" id="resolvedLoopsList">
+                    <!-- Resolved loops will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Deferred Loops -->
+            <div class="loops-column" data-status="deferred">
+                <div class="loops-header">
+                    <h2 class="loops-title">Deferred</h2>
+                    <span class="loops-count" id="deferredCount">0</span>
+                </div>
+                <div class="loops-list" id="deferredLoopsList">
+                    <!-- Deferred loops will be inserted here -->
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- Daily Review Modal -->
+    <div class="modal" id="reviewModal" role="dialog" aria-labelledby="reviewModalTitle" aria-hidden="true">
+        <div class="modal-overlay" id="reviewModalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="reviewModalTitle">Daily Review</h2>
+                <button class="modal-close" id="reviewModalClose" aria-label="Close modal">×</button>
+            </div>
+            <div class="modal-body">
+                <p class="review-intro">Let's review your open loops. Take a moment to decide what needs attention.</p>
+                <div class="review-progress">
+                    <div class="review-progress-bar">
+                        <div class="review-progress-fill" id="reviewProgressFill"></div>
+                    </div>
+                    <span class="review-progress-text" id="reviewProgressText">0 / 0</span>
+                </div>
+                <div class="review-loops" id="reviewLoopsList">
+                    <!-- Review loops will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal" role="dialog" aria-labelledby="settingsModalTitle" aria-hidden="true">
+        <div class="modal-overlay" id="settingsModalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="settingsModalTitle">Settings</h2>
+                <button class="modal-close" id="settingsModalClose" aria-label="Close modal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-group">
+                    <label class="settings-label" for="dailyReviewTime">Daily Review Time</label>
+                    <input type="time" id="dailyReviewTime" class="settings-input" value="09:00">
+                </div>
+                <div class="settings-group">
+                    <label class="settings-label">
+                        <input type="checkbox" id="notificationsEnabled" class="settings-checkbox">
+                        <span>Enable reminder notifications</span>
+                    </label>
+                </div>
+                <button class="btn btn-primary" id="saveSettings">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+</body>
+
+</html>
