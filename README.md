@@ -91,9 +91,15 @@ Contributions are welcome! This is an open-source project built for the communit
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
+## ☕ Support
+
+If you find CloseLoops helpful, consider buying me a coffee!
+
+[![Buy Me A Coffee](https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/looplaps)
+
 ## 📝 License
 
-MIT License - feel free to use this project however you'd like!
+**Open License** (MIT) - This project is free and open-source. Feel free to use, modify, and distribute it however you'd like!
 
 ## 🙏 Acknowledgments
 

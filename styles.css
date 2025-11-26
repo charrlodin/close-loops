@@ -901,3 +901,45 @@ body.compact-mode .dashboard-section {
 .btn-primary:active {
     transform: translateY(0) scale(0.98);
 }
+
+/* ===================================
+   SETTINGS LINKS
+   =================================== */
+.settings-divider {
+    height: 1px;
+    background: var(--color-gray-200);
+    margin: var(--spacing-lg) 0;
+}
+
+.settings-about {
+    margin-top: var(--spacing-lg);
+}
+
+.settings-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.settings-link {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 500;
+    padding: var(--spacing-sm);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-base);
+}
+
+.settings-link:hover {
+    background: var(--color-gray-100);
+    border-color: var(--color-accent-1);
+    transform: translateX(4px);
+}
+
+.link-icon {
+    font-size: 1.25rem;
+}
